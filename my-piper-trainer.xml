@@ -1,0 +1,29 @@
+﻿<?xml version="1.0"?>
+<Container version="2">
+  <Name>piper-trainer</Name>
+  <Repository>kamilkrawiec/piper-tts-training-workflow:cuda</Repository>
+  <Registry>https://hub.docker.com/r/kamilkrawiec/piper-tts-training-workflow</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Kamil-Krawiec/piper-tts-training-workflow</Support>
+  <Project>https://github.com/Kamil-Krawiec/piper-tts-training-workflow</Project>
+  <Overview>Record your voice, build a speech dataset, fine-tune a Piper text-to-speech voice and export it (ONNX plus JSON), all from a browser page. This is the CUDA image: it trains on an NVIDIA GPU. Needs the Nvidia Driver plugin.</Overview>
+  <Category>Tools:</Category>
+  <WebUI>http://[IP]:[PORT:7860]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/GearLogix/unraid-templates/main/my-piper-trainer.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/GearLogix/unraid-templates/main/piper-trainer-icon.png</Icon>
+  <ExtraParams>--runtime=nvidia --shm-size=2g --user 99:100</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>NVIDIA GPU and the Nvidia Driver plugin. Browsers only allow the microphone on localhost or HTTPS, so open the page through an SSH tunnel (ssh -L 7860:localhost:7860 root@tower, then http://localhost:7860).</Requires>
+  <Config Name="Web page" Target="7860" Default="7860" Mode="tcp" Description="Port of the browser page." Type="Port" Display="always" Required="true" Mask="false">7860</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/Applications/piper-trainer" Mode="rw" Description="Projects, recordings, datasets, checkpoints and exported voices." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/Applications/piper-trainer</Config>
+  <Config Name="NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="Which GPU the container may use." Type="Variable" Display="advanced" Required="true" Mask="false">all</Config>
+  <Config Name="NVIDIA_DRIVER_CAPABILITIES" Target="NVIDIA_DRIVER_CAPABILITIES" Default="all" Mode="" Description="Driver features exposed to the container." Type="Variable" Display="advanced" Required="true" Mask="false">all</Config>
+</Container>
+

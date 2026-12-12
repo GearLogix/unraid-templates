@@ -20,8 +20,8 @@
   <DateInstalled/>
   <DonateText/>
   <DonateLink/>
-  <Requires>NVIDIA GPU and the Nvidia Driver plugin. Browsers only allow the microphone on localhost or HTTPS, so open the page through an SSH tunnel (ssh -L 7860:localhost:7860 root@tower, then http://localhost:7860).</Requires>
-  <Config Name="Web page" Target="7860" Default="7860" Mode="tcp" Description="Port of the browser page." Type="Port" Display="always" Required="true" Mask="false">7860</Config>
+  <Requires>NVIDIA GPU and the Nvidia Driver plugin. Browsers only allow the microphone on localhost or HTTPS, so open the page through an SSH tunnel (ssh -L 1007:localhost:1007 root@tower, then http://localhost:1007).</Requires>
+  <Config Name="Web page" Target="7860" Default="1007" Mode="tcp" Description="Host port of the browser page (the app listens on 7860 inside the container)." Type="Port" Display="always" Required="true" Mask="false">1007</Config>
   <Config Name="Data" Target="/data" Default="/mnt/user/Applications/piper-trainer" Mode="rw" Description="Projects, recordings, datasets, checkpoints and exported voices." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/Applications/piper-trainer</Config>
   <Config Name="NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="Which GPU the container may use." Type="Variable" Display="advanced" Required="true" Mask="false">all</Config>
   <Config Name="NVIDIA_DRIVER_CAPABILITIES" Target="NVIDIA_DRIVER_CAPABILITIES" Default="all" Mode="" Description="Driver features exposed to the container." Type="Variable" Display="advanced" Required="true" Mask="false">all</Config>
